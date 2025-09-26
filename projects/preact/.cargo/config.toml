@@ -1,0 +1,27 @@
+
+[source.crates-io]
+replace-with = 'ustc'
+
+[source.ustc]
+registry = "https://mirrors.ustc.edu.cn/crates.io-index"
+
+# Additional China mirrors as fallbacks
+[source.tsinghua]
+registry = "https://mirrors.tuna.tsinghua.edu.cn/git/crates.io-index.git"
+
+[source.rustcc]
+registry = "https://crates.rustcc.cn"
+
+# Configure cargo to use multiple mirrors
+[net]
+git-fetch-with-cli = true
+
+# Configure HTTP settings for better performance in China
+[http]
+timeout = 300
+low-speed-limit = 5
+low-speed-time = 10
+
+# Configure git settings for better performance
+[git]
+http-fetch-timeout = 300

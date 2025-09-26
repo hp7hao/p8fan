@@ -1,0 +1,19 @@
+{
+  "name": "manxiangsu-desktop",
+  "version": "1.0.0",
+  "description": "ManXiangSu Desktop Application",
+  "main": "main.js",
+  "type": "module",
+  "author": "ManXiangSu Team",
+  "scripts": {
+    "dev": "electron .",
+    "build": "cd ../web-app && npm run build && cd ../desktop && rm -rf ./builder && rm -rf ./dist && mkdir ./builder && cp -a ../web-app/dist/ ./builder && electron-builder"
+  },
+  "devDependencies": {
+    "electron": "37.2.1",
+    "electron-builder": "^26.0.12"
+  },
+  "dependencies": {
+    "electron-serve": "^2.1.1"
+  }
+}

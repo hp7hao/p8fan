@@ -1,0 +1,34 @@
+{
+  "name": "manxiangsu-web",
+  "version": "1.0.0",
+  "description": "ManXiangSu Web Application",
+  "scripts": {
+    "dev": "npm run dev:vite-only",
+    "dev:vite-only": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "clean": "rimraf dist",
+    "cleanup-static": "node scripts/cleanup-static-files.js",
+    "extract-translations": "node scripts/extract-translations.js",
+    "watch-translations": "node scripts/watch-translations.js"
+  },
+  "dependencies": {
+    "@manxiangsu/core": "file:../../packages/core",
+    "@manxiangsu/webdata": "file:../../packages/webdata",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.8.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.0.0",
+    "concurrently": "^8.2.2",
+    "vite": "^4.3.9"
+  },
+  "keywords": [
+    "react",
+    "web",
+    "manxiangsu"
+  ],
+  "author": "ManXiangSu Team",
+  "license": "MIT"
+}

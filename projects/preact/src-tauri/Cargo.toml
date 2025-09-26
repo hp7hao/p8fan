@@ -1,0 +1,36 @@
+[package]
+name = "manxiangsu-preact"
+version = "1.0.0"
+description = "ManXiangSu Preact Desktop Application"
+authors = ["ManXiangSu Team"]
+license = "MIT"
+repository = "https://github.com/manxiangsu/manxiangsu.web"
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[build-dependencies]
+tauri-build = { version = "2.3.0", features = [] }
+
+[dependencies]
+tauri = { version = "2.3.0", features = [] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[features]
+# This feature is used for production builds or when `devPath` points to the filesystem
+# DO NOT REMOVE!!
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.release]
+opt-level = "z"           # Optimize for size
+lto = true               # Link-time optimization
+codegen-units = 1        # Single codegen unit for better optimization
+panic = "abort"          # Abort on panic (smaller binary)
+strip = true            # Strip debug symbols
+overflow-checks = false  # Disable overflow checks for performance
+debug = false           # No debug information
+
+[profile.dev]
+opt-level = 0
+debug = true 

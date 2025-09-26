@@ -1,0 +1,26 @@
+{
+  "name": "@manxiangsu/core",
+  "version": "1.0.0",
+  "description": "Shared core components and logic for ManXiangSu applications",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./components": "./src/components/index.js",
+    "./hooks": "./src/hooks/index.js",
+    "./contexts": "./src/contexts/index.js",
+    "./utils": "./src/utils/index.js",
+    "./services": "./src/services/index.js",
+    "./constants": "./src/constants/index.js",
+    "./views": "./src/views/index.js"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0"
+  },
+  "dependencies": {
+    "lucide-react": "^0.524.0",
+    "react-markdown": "^10.1.0"
+  },
+  "keywords": ["react", "components", "manxiangsu", "shared"],
+  "author": "ManXiangSu Team",
+  "license": "MIT"
+} 

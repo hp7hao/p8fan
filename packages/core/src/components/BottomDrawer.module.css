@@ -1,0 +1,423 @@
+/* Import pixel font */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* BottomDrawer CSS Module */
+
+.drawerPlaceholder {
+  height: 3.5rem; /* 56px - matches desktop collapsed height */
+  flex-shrink: 0;
+  background: transparent;
+}
+
+.bottomDrawerOverlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  pointer-events: none;
+  width: 100%;
+}
+
+.bottomDrawer {
+  position: relative;
+  background: var(--bg-color-2, #20043d);
+  border-radius: 0;
+  pointer-events: auto;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  /* Height is now controlled by JavaScript */
+  min-height: 3.5rem; /* Minimum collapsed height */
+  overflow: hidden; /* Hide overflow when collapsed */
+  /* Add touch-action for better drag performance */
+  touch-action: pan-y;
+  /* Ensure drawer stays on top when expanded */
+  z-index: 1001;
+  /* When expanded, overlay on top of product container */
+  transition: height 0.3s ease;
+}
+
+.bottomDrawer.dragging {
+  /* Disable transition during drag for smooth real-time movement */
+  transition: none;
+}
+
+.bottomDrawer.expanded {
+  /* When expanded, overlay on top of product container */
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1002; /* Higher z-index when expanded */
+}
+
+.drawerHandle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 1rem 1.5rem;
+  cursor: pointer;
+  background: var(--primary-color, #ea00ff);
+  min-height: 3.5rem;
+  z-index: 1001;
+  /* Remove hover effects for cleaner interaction */
+}
+
+.drawerTitle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.drawerTitle h3 {
+  margin: 0;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.7rem;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.8);
+}
+
+.drawerIcon {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: white;
+  filter: drop-shadow(1px 1px 0px rgba(0, 0, 0, 0.8));
+}
+
+.expandIcon {
+  position: absolute;
+  right: 1.5rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: white;
+  transition: transform 0.3s ease;
+  filter: drop-shadow(1px 1px 0px rgba(0, 0, 0, 0.8));
+}
+
+.expandIcon.rotated,
+.bottomDrawer.expanded .expandIcon {
+  transform: rotate(180deg);
+}
+
+.drawerContent {
+  position: relative; /* Changed from absolute to relative */
+  top: auto; /* Remove absolute positioning */
+  left: auto;
+  right: auto;
+  height: calc(100% - 3.5rem); /* Take remaining height after handle */
+  padding: 2rem 1.5rem;
+  overflow-y: auto;
+  background: var(--bg-color-2, #20043d);
+  text-align: center;
+  border-left: 3px solid var(--primary-color, #ea00ff);
+  border-right: 3px solid var(--primary-color, #ea00ff);
+  border-bottom: 3px solid var(--primary-color, #ea00ff);
+  
+  /* Hide scrollbar while maintaining scroll functionality */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Internet Explorer 10+ */
+}
+
+/* Hide scrollbar for WebKit browsers (Chrome, Safari, Edge) */
+.drawerContent::-webkit-scrollbar {
+  display: none;
+}
+
+.contentSection {
+  margin-bottom: 2rem;
+}
+
+.contentSection:last-child {
+  margin-bottom: 0;
+}
+
+
+.contentGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  justify-items: center;
+}
+
+.contentItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: var(--bg-color-1, #280a48);
+  border: 2px solid var(--accent-color, #7925d3);
+  border-radius: 0;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  text-align: center;
+  min-width: 0;
+  width: 100%;
+  max-width: 140px;
+}
+
+.contentItem:hover {
+  background: var(--accent-color, #7925d3);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px var(--shadow-color, rgba(234, 0, 255, 0.3));
+}
+
+.contentIcon {
+  font-size: 1.5rem;
+  filter: drop-shadow(1px 1px 0px rgba(0, 0, 0, 0.8));
+  transition: all 0.2s ease;
+}
+
+.contentItem:hover .contentIcon {
+  transform: scale(1.1);
+}
+
+.contentName {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.4rem;
+  color: var(--text-color, #ffffff);
+  text-transform: uppercase;
+  letter-spacing: 0.25px;
+  text-align: center;
+  line-height: 1.4;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.contentItem:hover .contentName {
+  color: white;
+}
+
+.contentItem.active {
+  background: var(--primary-color, #ea00ff);
+  border-color: var(--secondary-color, #03d5ff);
+  box-shadow: 0 0 12px var(--primary-color, rgba(234, 0, 255, 0.5));
+  transform: translateY(-2px);
+}
+
+.contentItem.active .contentIcon {
+  transform: scale(1.1);
+}
+
+.contentItem.active .contentName {
+  color: white;
+}
+
+.actionButtons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.pixelButton {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--primary-color, #ea00ff);
+  color: white;
+  border: 2px solid var(--accent-color, #7925d3);
+  border-radius: 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.8);
+  filter: drop-shadow(2px 2px 0px rgba(0, 0, 0, 0.3));
+}
+
+.pixelButton:hover {
+  background: var(--accent-color, #7925d3);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px var(--shadow-color, rgba(234, 0, 255, 0.3));
+  filter: drop-shadow(3px 3px 0px rgba(0, 0, 0, 0.4));
+}
+
+.pixelButton.secondary {
+  background: var(--secondary-color, #03d5ff);
+  border-color: var(--primary-color, #ea00ff);
+}
+
+.pixelButton.secondary:hover {
+  background: var(--primary-color, #ea00ff);
+  border-color: var(--secondary-color, #03d5ff);
+}
+
+/* Gamepad focus indicator for content items */
+.contentItem.gamepadFocused {
+  background: var(--primary-color, #ea00ff);
+  color: white;
+  transform: scale(1.05);
+  outline: 3px solid #4CAF50;
+  outline-offset: -3px;
+  box-shadow: 0 0 15px rgba(76, 175, 80, 0.6);
+  z-index: 2;
+}
+
+.contentItem.gamepadFocused .contentIcon {
+  transform: scale(1.1);
+  filter: drop-shadow(2px 2px 0px rgba(0, 0, 0, 0.8));
+}
+
+.contentItem.gamepadFocused .contentName {
+  color: white;
+  text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.8);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .drawerPlaceholder {
+    height: 3rem; /* 48px - matches tablet collapsed height */
+  }
+
+  .bottomDrawer {
+    min-height: 3rem;
+  }
+
+  .drawerHandle {
+    padding: 0.75rem 1rem;
+    min-height: 3rem;
+  }
+
+  .drawerContent {
+    padding: 1.5rem 1rem;
+    height: calc(100% - 3rem);
+  }
+
+  .drawerTitle h3 {
+    font-size: 0.6rem;
+  }
+
+  .drawerIcon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .expandIcon {
+    width: 1rem;
+    height: 1rem;
+    right: 1rem;
+  }
+
+  .contentSection h4 {
+    font-size: 0.55rem;
+  }
+
+  .contentSection p {
+    font-size: 0.45rem;
+  }
+
+  .contentGrid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+  }
+
+  .contentItem {
+    padding: 0.75rem;
+  }
+
+  .contentIcon {
+    font-size: 1.25rem;
+  }
+
+  .contentName {
+    font-size: 0.35rem;
+  }
+
+  .pixelButton {
+    font-size: 0.45rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .actionButtons {
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .drawerPlaceholder {
+    height: 2.5rem; /* 40px - matches mobile collapsed height */
+  }
+
+  .bottomDrawer {
+    min-height: 2.5rem;
+  }
+
+  .drawerHandle {
+    padding: 0.5rem 0.75rem;
+    min-height: 2.5rem;
+  }
+
+  .drawerContent {
+    padding: 1rem 0.75rem;
+    height: calc(100% - 2.5rem);
+  }
+
+  .drawerTitle {
+    gap: 0.5rem;
+  }
+
+  .drawerTitle h3 {
+    font-size: 0.5rem;
+  }
+
+  .drawerIcon {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .expandIcon {
+    width: 0.875rem;
+    height: 0.875rem;
+    right: 0.75rem;
+  }
+
+  .contentSection {
+    margin-bottom: 1.5rem;
+  }
+
+  .contentSection h4 {
+    font-size: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .contentSection p {
+    font-size: 0.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .contentGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+
+  .contentItem {
+    padding: 0.5rem;
+  }
+
+  .contentIcon {
+    font-size: 1rem;
+  }
+
+  .contentName {
+    font-size: 0.3rem;
+  }
+
+  .pixelButton {
+    font-size: 0.4rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .actionButtons {
+    gap: 0.5rem;
+  }
+} 

@@ -1,0 +1,208 @@
+/* Import pixel font */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* Modal Backdrop */
+.modalBackdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: backdropEnter 0.3s ease-out;
+  backdrop-filter: blur(5px);
+}
+
+@keyframes backdropEnter {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Modal Container */
+.modalContainer {
+  background: var(--bg-color-1, #280a48);
+  border: 3px solid var(--primary-color, #ea00ff);
+  border-radius: 12px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  animation: containerEnter 0.3s ease-out;
+  box-shadow: 0 0 30px rgba(234, 0, 255, 0.3);
+  overflow: hidden;
+  
+  /* Hide scrollbar for WebKit browsers (Chrome, Safari, Edge) */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Internet Explorer 10+ */
+}
+
+.modalContainer::-webkit-scrollbar {
+  display: none; /* WebKit browsers */
+}
+
+@keyframes containerEnter {
+  from {
+    opacity: 0;
+    transform: translateX(50px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* Modal Sizes */
+.modalSmall {
+  width: 60%;
+  max-width: 500px;
+  max-height: 70%;
+}
+
+.modalMedium {
+  width: 80%;
+  max-width: 700px;
+  max-height: 80%;
+}
+
+.modalLarge {
+  width: 90%;
+  max-width: 900px;
+  max-height: 90%;
+}
+
+.modalFullscreen {
+  width: 95vw;
+  height: 95vh;
+  max-width: 1200px;
+  max-height: 900px;
+}
+
+/* Close Button */
+.modalClose {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: var(--primary-color, #ea00ff);
+  color: white;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 10000;
+  font-family: 'Press Start 2P', monospace;
+}
+
+.modalClose:hover {
+  background: var(--accent-color, #00ffff);
+  transform: scale(1.1);
+}
+
+/* Modal Header */
+.modalHeader {
+  border-bottom: 2px solid var(--primary-color, #ea00ff);
+  flex-shrink: 0;
+  background: var(--bg-color-1, #280a48);
+}
+
+.modalTitle {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.9rem;
+  color: var(--primary-color, #ea00ff);
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.8);
+}
+
+/* Modal Body */
+.modalBody {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  
+  /* Hide scrollbar for WebKit browsers */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.modalBody::-webkit-scrollbar {
+  display: none;
+}
+
+/* Modal Footer */
+.modalFooter {
+  border-top: 2px solid var(--primary-color, #ea00ff);
+  padding: 1.5rem;
+  flex-shrink: 0;
+  background: var(--bg-color-1, #280a48);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .modalContainer {
+    width: 95%;
+    max-height: 95%;
+  }
+
+  .modalSmall {
+    width: 90%;
+    max-width: none;
+  }
+
+  .modalMedium {
+    width: 95%;
+    max-width: none;
+  }
+
+  .modalLarge {
+    width: 95%;
+    max-width: none;
+  }
+
+  .modalFullscreen {
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+    border: none;
+    border-radius: 0;
+  }
+
+  .modalFooter {
+    padding: 1rem;
+  }
+
+  .modalTitle {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .modalContainer {
+    width: 98%;
+    max-height: 98%;
+  }
+
+  .modalFooter {
+    padding: 0.75rem;
+  }
+
+  .modalTitle {
+    font-size: 0.6rem;
+  }
+} 

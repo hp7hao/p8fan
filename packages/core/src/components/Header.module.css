@@ -1,0 +1,140 @@
+/* Import pixel font */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* Header CSS Module */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4rem;
+  background: var(--bg-color-1, #280a48);
+  border-bottom: 3px solid var(--primary-color, #ea00ff);
+  z-index: 1000;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+.headerContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.menuButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: transparent;
+  border: 2px solid var(--secondary-color, #03d5ff);
+  border-radius: 0; /* Sharp pixel corners */
+  color: var(--secondary-color, #03d5ff);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+.menuButton:hover {
+  background: var(--secondary-color, #03d5ff);
+  color: var(--bg-color-1, #280a48);
+  transform: scale(1.1);
+  box-shadow: 0 0 8px var(--secondary-color, #03d5ff);
+}
+
+.pixelButton {
+  font-family: 'Press Start 2P', monospace;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+.headerTitle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.headerTitle h1 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--primary-color, #ea00ff);
+  text-shadow: 2px 2px 0px var(--accent-color, #7925d3);
+}
+
+.headerSubtitle {
+  font-size: 0.5rem;
+  color: var(--secondary-color, #03d5ff);
+  letter-spacing: 1px;
+  text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.8);
+}
+
+.pixelText {
+  font-family: 'Press Start 2P', monospace;
+  text-transform: uppercase;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .header {
+    height: 3.5rem;
+  }
+  
+  .headerContent {
+    padding: 0 0.75rem;
+  }
+  
+  .menuButton {
+    width: 2rem;
+    height: 2rem;
+  }
+  
+  .headerTitle h1 {
+    font-size: 1rem;
+  }
+  
+  .headerSubtitle {
+    font-size: 0.4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    height: 3rem;
+  }
+  
+  .headerContent {
+    padding: 0 0.5rem;
+  }
+  
+  .menuButton {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  
+  .headerTitle h1 {
+    font-size: 0.8rem;
+  }
+  
+  .headerSubtitle {
+    display: none; /* Hide subtitle on very small screens */
+  }
+} 

@@ -1,0 +1,58 @@
+{
+  "name": "manxiangsu-preact",
+  "version": "1.0.0",
+  "description": "ManXiangSu Preact Application",
+  "scripts": {
+    "dev": "npm run dev:vite-only",
+    "dev:vite-only": "vite",
+    "build": "vite build",
+    "build:x86": "cross-env TARGET_ARCH=x86 vite build",
+    "build:arm64": "cross-env TARGET_ARCH=arm64 vite build",
+    "build:all": "npm run build:x86 && npm run build:arm64",
+    "convert": "node scripts/convert-react-to-preact.js",
+    "generate:icons": "node scripts/generate-icons.js",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build",
+    "tauri:build:x86": "npm run build:x86 && cross-env NO_STRIP=true npx tauri build --target x86_64-unknown-linux-gnu",
+    "tauri:build:arm64": "npm run build:arm64 && cross-env NO_STRIP=true npx tauri build --target aarch64-unknown-linux-gnu",
+    "tauri:build:all": "npm run build:all && npm run tauri:build:arm64 && npm run tauri:build:x86",
+    "tauri:build:optimized": "node scripts/build-tauri.js",
+    "tauri:build:docker": "node scripts/build-tauri-docker.js",
+    "tauri:build:docker:x86": "node scripts/build-tauri-docker.js x86",
+    "tauri:build:docker:arm64": "node scripts/build-tauri-docker.js arm64",
+    "tauri:build:docker:all": "node scripts/build-tauri-docker.js all",
+    "tauri:build:docker:optimized": "node scripts/build-tauri-docker.js --optimized",
+    "tauri:setup": "node scripts/build-tauri.js help",
+    "tauri:clean": "rimraf src-tauri/target && rimraf dist-*",
+    "tauri:info": "npx tauri info",
+    "docker:test": "node scripts/test-docker-build.js",
+    "docker:clean": "docker system prune -f && docker image prune -f",
+    "docker:info": "docker info && echo '---' && docker images | grep tauri"
+  },
+  "dependencies": {
+    "preact": "^10.19.6",
+    "preact-router": "^4.1.2"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.8.1",
+    "@tauri-apps/api": "^2.0.0",
+    "@tauri-apps/cli": "^2.0.0",
+    "bye-react": "^1.0.0",
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "rimraf": "^5.0.5",
+    "vite": "^4.3.9"
+  },
+  "keywords": [
+    "preact",
+    "web",
+    "manxiangsu",
+    "tauri",
+    "desktop",
+    "docker",
+    "cross-platform"
+  ],
+  "author": "ManXiangSu Team",
+  "license": "MIT"
+}

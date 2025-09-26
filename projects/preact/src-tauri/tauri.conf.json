@@ -1,0 +1,62 @@
+{
+  "$schema": "https://beta.tauri.app/schema.json",
+  "identifier": "com.manxiangsu.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "frontendDist": "../dist-x86"
+  },
+  "app": {
+    "security": {
+      "csp": null
+    },
+    "windows": [
+      {
+        "label": "main",
+        "fullscreen": false,
+        "resizable": true,
+        "title": "ManXiangSu",
+        "width": 1200,
+        "height": 800,
+        "minWidth": 800,
+        "minHeight": 600,
+        "center": true,
+        "decorations": true,
+        "transparent": false,
+        "alwaysOnTop": false,
+        "visible": true,
+        "skipTaskbar": false,
+        "closable": true,
+        "minimizable": true,
+        "maximizable": true
+      }
+    ]
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "deb",
+      "rpm",
+      "appimage"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "resources": [
+      "lib/glibc-compat/**/*"
+    ],
+    "externalBin": [],
+    "copyright": "Copyright © 2024 ManXiangSu Team",
+    "category": "DeveloperTool",
+    "shortDescription": "ManXiangSu Desktop Application",
+    "longDescription": "A modern desktop application built with Preact and Tauri"
+  },
+  "plugins": {
+    "shell": {
+      "open": true
+    }
+  }
+}

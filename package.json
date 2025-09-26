@@ -1,0 +1,30 @@
+{
+  "name": "manxiangsu-workspace",
+  "version": "1.0.0",
+  "description": "Multi-platform workspace for Manxiangsu applications",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "projects/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev --workspace=projects/web-app",
+    "dev:mini-app": "npm run dev --workspace=projects/wechat-mini-app",
+    "build:web": "npm run build --workspace=projects/web-app",
+    "build:mini-app": "npm run build --workspace=projects/wechat-mini-app",
+    "build:core": "npm run build --workspace=packages/core",
+    "build:webdata": "npm run build --workspace=packages/webdata",
+    "build:all": "npm run build:core && npm run build:webdata && npm run build:web && npm run build:mini-app",
+    "migrate:webdata": "npm run migrate --workspace=packages/webdata",
+    "clean:all": "npm run clean --workspace=packages/core && npm run clean --workspace=packages/webdata && npm run clean --workspace=projects/web-app && npm run clean --workspace=projects/wechat-mini-app",
+    "install:all": "npm install",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+} 

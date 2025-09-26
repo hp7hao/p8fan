@@ -1,0 +1,11 @@
+node_modules
+.DS_Store
+dist
+dist-ssr
+*.local
+projects/desktop/builder
+projects/desktop/dist
+projects/preact/dist*
+projects/preact/deployment
+projects/preact/src-tauri/target
+projects/preact/src-tauri/icons

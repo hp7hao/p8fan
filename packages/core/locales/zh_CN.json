@@ -1,0 +1,62 @@
+{
+  "style": "",
+  "products": {
+    "pico8": {
+      "features": {
+        "explore": "探索",
+        "gallery": "作品集",
+        "manual": "手册",
+        "publish": "中文论坛",
+        "p8edu": "PICO-8 教育版"
+      },
+      "name": "PICO-8"
+    },
+    "community": {
+      "features": {
+        "forums": "论坛",
+        "members": "成员",
+        "events": "活动",
+        "challenges": "挑战",
+        "news": "新闻",
+        "collaborate": "协作"
+      }
+    },
+    "about": {
+      "features": {
+        "mission": "",
+        "team": "",
+        "story": "",
+        "contact": "",
+        "careers": "",
+        "legal": ""
+      },
+      "name": "关于",
+      "subtitle": "一群像素爱好者的想象空间！",
+      "description": "PICO-8 像素炸弹 QQ群 （143554779）"
+    }
+  },
+  "drawer": {
+    "explore": "探索"
+  },
+  "": {
+    "${styles": {
+      "quitButton}": "",
+      "gameOverlayContainer}": ""
+    },
+    "": {
+      "/locales/en_US": {
+        "json": ""
+      },
+      "/locales/zh_CN": {
+        "json": ""
+      }
+    }
+  },
+  "cart": "",
+  "autostart": "",
+  "common": {
+    "brand": "慢像素"
+  },
+  "swipeToExplore": "滑动探索更多内容",
+  "\\n": ""
+}

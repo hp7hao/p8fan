@@ -1,0 +1,285 @@
+/* Import pixel font */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* TopBar CSS Module */
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 2rem;
+  background: var(--bg-color-1, #280a48);
+  border-bottom: 3px solid var(--primary-color, #ea00ff);
+  z-index: 1000;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  flex-shrink: 0;
+  min-height: 3rem;
+}
+
+/* Branding Section */
+.branding {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  justify-content: flex-start;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.logo:hover {
+  transform: scale(1.05);
+}
+
+.logoIcon {
+  font-size: 1.3rem;
+  filter: drop-shadow(2px 2px 0px var(--accent-color, #7925d3));
+}
+
+.brandName {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--primary-color, #ea00ff);
+  text-shadow: 2px 2px 0px var(--accent-color, #7925d3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Product Dropdown Section */
+.productDropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.selectedProduct {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0; /* Pixel-perfect square */
+  background: var(--bg-color-2, #20043d);
+  border: 2px solid var(--secondary-color, #03d5ff);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+.selectedProduct::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--primary-color, #ea00ff);
+  border-radius: 0;
+  transition: all 0.2s ease;
+  box-shadow: 0 0 8px var(--primary-color, #ea00ff);
+}
+
+.selectedProduct.active::after {
+  width: 80%;
+}
+
+.selectedProduct:hover {
+  background: var(--secondary-color, #03d5ff);
+  transform: scale(1.1);
+  box-shadow: 0 0 12px var(--secondary-color, #03d5ff);
+}
+
+.selectedProduct:hover::after {
+  width: 60%;
+  box-shadow: 0 0 12px var(--primary-color, #ea00ff);
+}
+
+.selectedProduct .productIcon {
+  font-size: 1.4rem;
+  filter: drop-shadow(1px 1px 0px rgba(0, 0, 0, 0.8));
+  transition: all 0.2s ease;
+}
+
+.selectedProduct:hover .productIcon {
+  transform: scale(1.1);
+  filter: drop-shadow(2px 2px 0px rgba(0, 0, 0, 0.8));
+}
+
+.dropdownArrow {
+  font-size: 0.8rem;
+  color: #a18aba;
+  transition: transform 0.3s ease;
+}
+
+.dropdownMenu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-color-2, #20043d);
+  border: 2px solid var(--primary-color, #ea00ff);
+  border-radius: 0;
+  min-width: 180px;
+  overflow: hidden;
+  animation: pixelSlide 0.2s ease-out;
+  z-index: 1001;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+@keyframes pixelSlide {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.dropdownItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.dropdownItem:last-child {
+  border-bottom: none;
+}
+
+.dropdownItem:hover {
+  background: var(--primary-color, #ea00ff);
+  color: white;
+  transform: translateX(3px);
+}
+
+.dropdownItem.active {
+  background: var(--accent-color, #7925d3);
+  color: white;
+  border-left: 3px solid var(--primary-color, #ea00ff);
+}
+
+/* Gamepad focus indicator for dropdown items */
+.dropdownItem.gamepadFocused {
+  background: var(--primary-color, #ea00ff);
+  color: white;
+  transform: translateX(3px);
+  outline: 3px solid #4CAF50;
+  outline-offset: -3px;
+  box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+}
+
+.dropdownItem .productIcon {
+  font-size: 1.1rem;
+  filter: drop-shadow(1px 1px 0px rgba(0, 0, 0, 0.8));
+}
+
+.dropdownItem .productName {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.5rem;
+  color: var(--text-color, #ffffff);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* User Profile Section - Now for LanguageSelector and StyleSelector */
+.userProfile {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .topBar {
+    padding: 0.375rem 1rem;
+    min-height: 2.5rem;
+  }
+
+  .brandName {
+    font-size: 0.7rem;
+  }
+
+  .selectedProduct {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .selectedProduct .productIcon {
+    font-size: 1.2rem;
+  }
+
+  .dropdownMenu {
+    min-width: 160px;
+  }
+
+  .dropdownItem .productName {
+    font-size: 0.45rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .topBar {
+    padding: 0.25rem 0.75rem;
+    min-height: 2rem;
+  }
+
+  .brandName {
+    font-size: 0.6rem;
+  }
+
+  .logoIcon {
+    font-size: 1.1rem;
+  }
+
+  .selectedProduct {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .selectedProduct .productIcon {
+    font-size: 1rem;
+  }
+
+  .dropdownMenu {
+    min-width: 140px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+
+  .dropdownItem {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .dropdownItem .productName {
+    font-size: 0.4rem;
+  }
+} 

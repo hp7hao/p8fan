@@ -1,0 +1,497 @@
+/* Import pixel font */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* PICO-8 Gallery View CSS Module */
+
+/* Main Gallery Container */
+.galleryUltraCompact {
+  width: 100%;
+  background: var(--bg-color-1, #280a48);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+/* Gallery Content */
+.galleryContentUltra {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Gallery Header */
+.galleryHeaderUltra {
+  text-align: center;
+  padding: 2rem 1rem;
+  background: var(--bg-color-2, #20043d);
+  border: 3px solid var(--primary-color, #ea00ff);
+  border-radius: 0;
+}
+
+.galleryHeaderUltra h2 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1.5rem;
+  color: var(--primary-color, #ea00ff);
+  text-shadow: 2px 2px 0px var(--accent-color, #7925d3);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.galleryHeaderUltra p {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.7rem;
+  color: var(--text-color, #ffffff);
+  line-height: 1.8;
+  letter-spacing: 0.5px;
+  margin-bottom: 1rem;
+}
+
+/* Gallery Grid */
+.cartGalleryGridUltra {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Gallery Item */
+.cartGalleryItemUltra {
+  background: var(--bg-color-2, #20043d);
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 160/205; /* PICO-8 cart ratio: 160px width × 205px height */
+  display: flex;
+  flex-direction: column;
+}
+
+.cartGalleryItemUltra:hover {
+  transform: translateY(-4px);
+  border-color: transparent;
+  box-shadow: 0 8px 16px var(--shadow-color, rgba(234, 0, 255, 0.4));
+}
+
+/* Focused state for gamepad navigation */
+.cartGalleryItemUltra:focus,
+.cartGalleryItemUltra.focused {
+  transform: translateY(-4px);
+  border: 3px solid var(--primary-color, #ea00ff);
+  box-shadow: 0 8px 16px var(--shadow-color, rgba(234, 0, 255, 0.6));
+  outline: none;
+}
+
+.cartGalleryItemUltra:focus .cartGalleryOverlayUltra,
+.cartGalleryItemUltra.focused .cartGalleryOverlayUltra {
+  opacity: 1;
+}
+
+/* Image Container */
+.cartGalleryImageContainerUltra {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-color-1, #280a48);
+  overflow: hidden;
+}
+
+.cartGalleryImageUltra {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.cartGalleryItemUltra:hover .cartGalleryImageUltra {
+  transform: scale(1.05);
+}
+
+/* Fallback Icon */
+.cartGalleryFallbackUltra {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-color-1, #280a48);
+}
+
+.cartGalleryIconUltra {
+  font-size: 3rem;
+  color: var(--secondary-color, #03d5ff);
+  filter: drop-shadow(2px 2px 0px rgba(0, 0, 0, 0.8));
+}
+
+/* Overlay */
+.cartGalleryOverlayUltra {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  padding: 1rem;
+}
+
+.cartGalleryItemUltra:hover .cartGalleryOverlayUltra {
+  opacity: 1;
+}
+
+/* Play Button */
+.cartGalleryPlayUltra {
+  font-size: 2rem;
+  color: var(--primary-color, #ea00ff);
+  margin-bottom: 0.5rem;
+  filter: drop-shadow(2px 2px 0px rgba(0, 0, 0, 0.8));
+}
+
+/* Game Title */
+.cartGalleryTitleUltra {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.6rem;
+  color: var(--text-color, #ffffff);
+  text-align: center;
+  text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.8);
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  line-height: 1.4;
+}
+
+/* Developer Info */
+.cartGalleryDeveloperUltra {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.5rem;
+  color: var(--secondary-color, #03d5ff);
+  text-align: center;
+  text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.8);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* Forum Button */
+.cartGalleryForumUltra {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: var(--accent-color, #7925d3);
+  color: var(--text-color, #ffffff);
+  border: 2px solid var(--primary-color, #ea00ff);
+  border-radius: 0;
+  padding: 0.25rem 0.5rem;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.6rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.cartGalleryForumUltra:hover {
+  background: var(--primary-color, #ea00ff);
+  transform: scale(1.1);
+}
+
+.cartGalleryForumUltra:active {
+  transform: scale(0.95);
+}
+
+/* Loading More */
+.loadingMore {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  gap: 1rem;
+}
+
+.loadingMore p {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.7rem;
+  color: var(--text-color, #ffffff);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Loading Spinner */
+.loadingSpinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--bg-color-2, #20043d);
+  border-top: 4px solid var(--primary-color, #ea00ff);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.loadingSpinner.small {
+  width: 20px;
+  height: 20px;
+  border-width: 2px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Gallery Footer */
+.galleryFooterUltra {
+  text-align: center;
+  padding: 2rem 1rem;
+  background: var(--bg-color-2, #20043d);
+  border: 3px solid var(--accent-color, #7925d3);
+  border-radius: 0;
+}
+
+/* Gallery Stats */
+.galleryStatsUltra {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.statItemUltra {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: var(--bg-color-1, #280a48);
+  border: 2px solid var(--secondary-color, #03d5ff);
+  border-radius: 0;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  min-width: 100px;
+}
+
+.statItemUltra:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary-color, #ea00ff);
+  box-shadow: 0 4px 8px var(--shadow-color, rgba(234, 0, 255, 0.3));
+}
+
+.statIconUltra {
+  font-size: 1.5rem;
+  filter: drop-shadow(2px 2px 0px rgba(0, 0, 0, 0.8));
+}
+
+.statTextUltra {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.6rem;
+  color: var(--text-color, #ffffff);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.statItemUltra:hover .statTextUltra {
+  color: var(--primary-color, #ea00ff);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .galleryContentUltra {
+    gap: 1.5rem;
+  }
+
+  .galleryHeaderUltra {
+    padding: 1.5rem 1rem;
+  }
+
+  .galleryHeaderUltra h2 {
+    font-size: 1.2rem;
+  }
+
+  .galleryHeaderUltra p {
+    font-size: 0.6rem;
+  }
+
+  .cartGalleryGridUltra {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1rem;
+  }
+
+  .cartGalleryItemUltra:hover {
+    transform: none;
+  }
+
+  .cartGalleryIconUltra {
+    font-size: 2.5rem;
+  }
+
+  .cartGalleryPlayUltra {
+    font-size: 1.5rem;
+  }
+
+  .cartGalleryTitleUltra {
+    font-size: 0.5rem;
+  }
+
+  .cartGalleryDeveloperUltra {
+    font-size: 0.4rem;
+  }
+
+  .cartGalleryForumUltra {
+    font-size: 0.5rem;
+    padding: 0.2rem 0.4rem;
+  }
+
+  .galleryFooterUltra {
+    padding: 1.5rem 1rem;
+  }
+
+  .galleryStatsUltra {
+    gap: 1rem;
+  }
+
+  .statItemUltra {
+    padding: 0.8rem;
+    min-width: 80px;
+  }
+
+  .statIconUltra {
+    font-size: 1.2rem;
+  }
+
+  .statTextUltra {
+    font-size: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .galleryUltraCompact {
+    padding: 0.5rem;
+  }
+
+  .galleryContentUltra {
+    gap: 1rem;
+  }
+
+  .galleryHeaderUltra {
+    padding: 1rem 0.5rem;
+  }
+
+  .galleryHeaderUltra h2 {
+    font-size: 1rem;
+  }
+
+  .galleryHeaderUltra p {
+    font-size: 0.5rem;
+  }
+
+  .cartGalleryGridUltra {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 0.8rem;
+  }
+
+  .cartGalleryItemUltra:hover {
+    transform: none;
+  }
+
+  .cartGalleryIconUltra {
+    font-size: 2rem;
+  }
+
+  .cartGalleryPlayUltra {
+    font-size: 1.2rem;
+  }
+
+  .cartGalleryTitleUltra {
+    font-size: 0.4rem;
+  }
+
+  .cartGalleryDeveloperUltra {
+    font-size: 0.35rem;
+  }
+
+  .cartGalleryForumUltra {
+    font-size: 0.4rem;
+    padding: 0.15rem 0.3rem;
+    top: 0.3rem;
+    right: 0.3rem;
+  }
+
+  .loadingMore {
+    padding: 1rem;
+  }
+
+  .loadingMore p {
+    font-size: 0.5rem;
+  }
+
+  .galleryFooterUltra {
+    padding: 1rem 0.5rem;
+  }
+
+  .galleryStatsUltra {
+    gap: 0.8rem;
+  }
+
+  .statItemUltra {
+    padding: 0.6rem;
+    min-width: 60px;
+  }
+
+  .statIconUltra {
+    font-size: 1rem;
+  }
+
+  .statTextUltra {
+    font-size: 0.4rem;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 600px) {
+  .galleryUltraCompact {
+    padding: 0.5rem;
+  }
+
+  .galleryHeaderUltra {
+    padding: 1rem;
+  }
+
+  .galleryHeaderUltra h2 {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .galleryHeaderUltra p {
+    font-size: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .cartGalleryGridUltra {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  }
+
+  .galleryFooterUltra {
+    padding: 1rem;
+  }
+
+  .galleryStatsUltra {
+    gap: 1rem;
+  }
+
+  .statItemUltra {
+    padding: 0.8rem;
+  }
+} 

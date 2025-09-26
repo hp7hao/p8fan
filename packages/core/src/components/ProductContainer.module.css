@@ -1,0 +1,34 @@
+/* ProductContainer CSS Module */
+.productContainer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  background: var(--bg-color-1, #280a48);
+  overflow: hidden;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+.productContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0; /* Allow shrinking */
+  position: relative;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .productContainer {
+    /* Mobile adjustments if needed */
+  }
+}
+
+@media (max-width: 480px) {
+  .productContainer {
+    /* Small screen adjustments if needed */
+  }
+} 

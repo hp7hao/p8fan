@@ -1,0 +1,29 @@
+{
+  "name": "@manxiangsu/webdata",
+  "version": "1.0.0",
+  "description": "Shared static data and assets for Manxiangsu multi-platform applications",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "migrate": "node scripts/migrate-static-files.js",
+    "build": "node scripts/build-data.js",
+    "clean": "rimraf public src",
+    "dev": "npm run migrate"
+  },
+  "keywords": [
+    "pico8",
+    "static-data",
+    "game-collections",
+    "assets"
+  ],
+  "author": "Manxiangsu",
+  "license": "MIT",
+  "devDependencies": {
+    "rimraf": "^5.0.0"
+  },
+  "files": [
+    "public/**/*",
+    "src/**/*",
+    "index.js"
+  ]
+} 

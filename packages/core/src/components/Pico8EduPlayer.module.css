@@ -1,0 +1,47 @@
+/* Import pixel font */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* Pico8EduPlayer CSS Module */
+
+.eduPlayerContainer {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-color-1, #280a48);
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+.eduPlayerIframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  flex: 1;
+  background: #000;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .eduPlayerContainer {
+    /* Mobile adjustments if needed */
+  }
+  
+  .eduPlayerIframe {
+    /* Mobile iframe adjustments if needed */
+  }
+}
+
+@media (max-width: 480px) {
+  .eduPlayerContainer {
+    /* Small screen adjustments if needed */
+  }
+  
+  .eduPlayerIframe {
+    /* Small screen iframe adjustments if needed */
+  }
+} 

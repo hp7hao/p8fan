@@ -1,0 +1,381 @@
+/* Import pixel font */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* Loading Container */
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: var(--bg-color-1, #280a48);
+  border: 2px solid var(--accent-color, #7925d3);
+  border-radius: 0;
+  min-height: 120px;
+  box-sizing: border-box;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+.fullScreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(40, 10, 72, 0.95);
+  backdrop-filter: blur(5px);
+  z-index: 9999;
+  border: none;
+  padding: 0;
+  min-height: 100vh;
+}
+
+.loadingContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+/* Loading Message */
+.loadingMessage {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.8rem;
+  color: var(--secondary-color, #03d5ff);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-align: center;
+  margin: 0;
+  text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.8);
+  animation: textPulse 2s ease-in-out infinite;
+}
+
+/* Size Variations */
+.small {
+  padding: 1rem;
+  min-height: 80px;
+}
+
+.small .loadingMessage {
+  font-size: 0.6rem;
+}
+
+.medium {
+  padding: 2rem;
+  min-height: 120px;
+}
+
+.medium .loadingMessage {
+  font-size: 0.8rem;
+}
+
+.large {
+  padding: 3rem;
+  min-height: 180px;
+}
+
+.large .loadingMessage {
+  font-size: 1rem;
+}
+
+/* Spinner Animation */
+.spinner {
+  position: relative;
+  width: 60px;
+  height: 60px;
+}
+
+.spinnerInner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 4px solid var(--bg-color-2, #20043d);
+  border-top: 4px solid var(--primary-color, #ea00ff);
+  border-right: 4px solid var(--secondary-color, #03d5ff);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  box-shadow: 0 0 15px rgba(234, 0, 255, 0.3);
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Dots Animation */
+.dots {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  background: var(--primary-color, #ea00ff);
+  border-radius: 0;
+  animation: dotBounce 1.4s ease-in-out infinite both;
+  box-shadow: 0 0 8px rgba(234, 0, 255, 0.5);
+}
+
+.dot:nth-child(1) { animation-delay: -0.32s; }
+.dot:nth-child(2) { animation-delay: -0.16s; }
+.dot:nth-child(3) { animation-delay: 0s; }
+
+@keyframes dotBounce {
+  0%, 80%, 100% {
+    transform: scale(0.8);
+    background: var(--primary-color, #ea00ff);
+  }
+  40% {
+    transform: scale(1.2);
+    background: var(--secondary-color, #03d5ff);
+  }
+}
+
+/* Pulse Animation */
+.pulse {
+  position: relative;
+  width: 60px;
+  height: 60px;
+}
+
+.pulseInner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-color, #ea00ff);
+  border-radius: 0;
+  transform: translate(-50%, -50%);
+  animation: pulse 2s ease-in-out infinite;
+  box-shadow: 0 0 0 0 rgba(234, 0, 255, 0.7);
+}
+
+@keyframes pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.8);
+    box-shadow: 0 0 0 0 rgba(234, 0, 255, 0.7);
+    background: var(--primary-color, #ea00ff);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.2);
+    box-shadow: 0 0 0 20px rgba(234, 0, 255, 0);
+    background: var(--secondary-color, #03d5ff);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.8);
+    box-shadow: 0 0 0 0 rgba(234, 0, 255, 0);
+    background: var(--primary-color, #ea00ff);
+  }
+}
+
+/* Progress Bar Animation */
+.progressBar {
+  width: 200px;
+  height: 16px;
+  background: var(--bg-color-2, #20043d);
+  border: 2px solid var(--secondary-color, #03d5ff);
+  border-radius: 0;
+  overflow: hidden;
+  position: relative;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, 
+    var(--primary-color, #ea00ff) 0%, 
+    var(--secondary-color, #03d5ff) 50%, 
+    var(--accent-color, #7925d3) 100%
+  );
+  animation: progressSlide 2s ease-in-out infinite;
+  box-shadow: 0 0 10px rgba(234, 0, 255, 0.5);
+}
+
+@keyframes progressSlide {
+  0% {
+    width: 0%;
+    transform: translateX(-100%);
+  }
+  50% {
+    width: 100%;
+    transform: translateX(0%);
+  }
+  100% {
+    width: 0%;
+    transform: translateX(100%);
+  }
+}
+
+/* Text Pulse Animation */
+@keyframes textPulse {
+  0%, 100% {
+    opacity: 1;
+    color: var(--secondary-color, #03d5ff);
+  }
+  50% {
+    opacity: 0.6;
+    color: var(--primary-color, #ea00ff);
+  }
+}
+
+/* Size Adjustments for Different Variants */
+.small .spinner,
+.small .pulse {
+  width: 40px;
+  height: 40px;
+}
+
+.small .spinnerInner {
+  border-width: 3px;
+}
+
+.small .progressBar {
+  width: 150px;
+  height: 12px;
+}
+
+.small .dot {
+  width: 8px;
+  height: 8px;
+}
+
+.large .spinner,
+.large .pulse {
+  width: 80px;
+  height: 80px;
+}
+
+.large .spinnerInner {
+  border-width: 6px;
+}
+
+.large .progressBar {
+  width: 250px;
+  height: 20px;
+}
+
+.large .dot {
+  width: 16px;
+  height: 16px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .loadingContainer {
+    padding: 1.5rem;
+    min-height: 100px;
+  }
+
+  .loadingMessage {
+    font-size: 0.7rem;
+  }
+
+  .spinner,
+  .pulse {
+    width: 50px;
+    height: 50px;
+  }
+
+  .progressBar {
+    width: 180px;
+    height: 14px;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+  }
+
+  .large .spinner,
+  .large .pulse {
+    width: 60px;
+    height: 60px;
+  }
+
+  .large .progressBar {
+    width: 200px;
+    height: 16px;
+  }
+
+  .large .loadingMessage {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .loadingContainer {
+    padding: 1rem;
+    min-height: 80px;
+  }
+
+  .loadingMessage {
+    font-size: 0.6rem;
+  }
+
+  .spinner,
+  .pulse {
+    width: 40px;
+    height: 40px;
+  }
+
+  .progressBar {
+    width: 150px;
+    height: 12px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .large .spinner,
+  .large .pulse {
+    width: 50px;
+    height: 50px;
+  }
+
+  .large .progressBar {
+    width: 180px;
+    height: 14px;
+  }
+
+  .large .loadingMessage {
+    font-size: 0.8rem;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .spinnerInner,
+  .dot,
+  .pulseInner,
+  .progressFill,
+  .loadingMessage {
+    animation: none;
+  }
+  
+  .spinner,
+  .pulse,
+  .progressBar {
+    opacity: 0.8;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .loadingContainer {
+    border-width: 3px;
+  }
+  
+  .loadingMessage {
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 1);
+  }
+} 

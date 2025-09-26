@@ -1,0 +1,70 @@
+/* Import pixel font */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* LanguageSelector CSS Module */
+
+.languageSelector {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.languageButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 4px; /* Pixel-style square corners */
+  background: var(--bg-color-1, #280a48);
+  border: 2px solid var(--secondary-color, #00e436);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+.languageButton:hover {
+  background: var(--secondary-color, #00e436);
+  transform: scale(1.1);
+  box-shadow: 0 0 8px var(--secondary-color, #00e436);
+}
+
+.languageButton:active {
+  transform: scale(0.95);
+}
+
+.languageToggleIcon {
+  font-size: 1.2rem;
+  filter: drop-shadow(1px 1px 0px rgba(0, 0, 0, 0.8));
+  transition: all 0.2s ease;
+}
+
+.languageButton:hover .languageToggleIcon {
+  transform: scale(1.1);
+  filter: drop-shadow(2px 2px 0px rgba(0, 0, 0, 0.8));
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .languageButton {
+    width: 2rem;
+    height: 2rem;
+  }
+  
+  .languageToggleIcon {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .languageButton {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  
+  .languageToggleIcon {
+    font-size: 0.9rem;
+  }
+} 

@@ -1,0 +1,165 @@
+/* Gamepad Navigation Styles */
+
+/* Focus indicator for gamepad navigation */
+.gamepad-focused {
+  outline: 3px solid #4CAF50 !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 10px rgba(76, 175, 80, 0.5) !important;
+  transition: outline 0.1s ease, box-shadow 0.1s ease !important;
+}
+
+/* Enhanced focus for buttons */
+.gamepad-focused[role="button"],
+.gamepad-focused[type="button"],
+.gamepad-focused[type="submit"] {
+  background-color: rgba(76, 175, 80, 0.1) !important;
+  border-color: #4CAF50 !important;
+}
+
+/* Focus indicator for cards and containers */
+.gamepad-focused[data-gamepad-focusable] {
+  transform: scale(1.02) !important;
+  transition: transform 0.1s ease !important;
+}
+
+/* Gamepad navigation section indicators */
+[data-gamepad-focusable] {
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+[data-gamepad-focusable]:hover {
+  outline: 2px solid rgba(76, 175, 80, 0.3);
+  outline-offset: 1px;
+}
+
+/* Gamepad navigation debug styles */
+.gamepad-debug {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 10px;
+  border-radius: 5px;
+  font-family: monospace;
+  font-size: 12px;
+  z-index: 9999;
+  max-width: 300px;
+}
+
+.gamepad-debug h4 {
+  margin: 0 0 10px 0;
+  color: #4CAF50;
+}
+
+.gamepad-debug .debug-item {
+  margin: 5px 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.gamepad-debug .debug-value {
+  color: #FFC107;
+}
+
+/* Gamepad navigation overlay */
+.gamepad-navigation-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.gamepad-navigation-overlay .focus-indicator {
+  position: absolute;
+  border: 3px solid #4CAF50;
+  border-radius: 5px;
+  box-shadow: 0 0 15px rgba(76, 175, 80, 0.6);
+  transition: all 0.2s ease;
+  pointer-events: none;
+}
+
+/* Gamepad button hints */
+.gamepad-hints {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-size: 14px;
+  z-index: 1001;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.gamepad-hint {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.gamepad-hint .hint-button {
+  background: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  padding: 2px 6px;
+  font-size: 12px;
+  font-weight: bold;
+  min-width: 20px;
+  text-align: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .gamepad-hints {
+    bottom: 10px;
+    padding: 8px 15px;
+    font-size: 12px;
+    gap: 15px;
+  }
+  
+  .gamepad-hint .hint-button {
+    padding: 1px 4px;
+    font-size: 10px;
+    min-width: 16px;
+  }
+}
+
+/* Animation for focus transitions */
+@keyframes gamepadFocusPulse {
+  0% {
+    outline-color: #4CAF50;
+    box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+  }
+  50% {
+    outline-color: #66BB6A;
+    box-shadow: 0 0 15px rgba(76, 175, 80, 0.7);
+  }
+  100% {
+    outline-color: #4CAF50;
+    box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+  }
+}
+
+.gamepad-focused.gamepad-focus-pulse {
+  animation: gamepadFocusPulse 1s ease-in-out infinite;
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+  .gamepad-focused,
+  .gamepad-focused[data-gamepad-focusable],
+  .gamepad-navigation-overlay .focus-indicator {
+    transition: none !important;
+    animation: none !important;
+  }
+} 

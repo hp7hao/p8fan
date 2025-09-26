@@ -1,0 +1,62 @@
+{
+  "style": "",
+  "products": {
+    "pico8": {
+      "features": {
+        "explore": "Explore",
+        "gallery": "Gallery",
+        "manual": "Manual",
+        "publish": "Publish",
+        "p8edu": "PICO-8 Education"
+      },
+      "name": "PICO-8"
+    },
+    "community": {
+      "features": {
+        "forums": "Forums",
+        "members": "Members",
+        "events": "Events",
+        "challenges": "Challenges",
+        "news": "News",
+        "collaborate": "Collaborate"
+      }
+    },
+    "about": {
+      "features": {
+        "mission": "",
+        "team": "",
+        "story": "",
+        "contact": "",
+        "careers": "",
+        "legal": ""
+      },
+      "name": "About",
+      "subtitle": "A space for pixel lovers!",
+      "description": " "
+    }
+  },
+  "drawer": {
+    "explore": "Explore"
+  },
+  "": {
+    "${styles": {
+      "quitButton}": "",
+      "gameOverlayContainer}": ""
+    },
+    "": {
+      "/locales/en_US": {
+        "json": ""
+      },
+      "/locales/zh_CN": {
+        "json": ""
+      }
+    }
+  },
+  "cart": "",
+  "autostart": "",
+  "common": {
+    "brand": "ManXiangSu"
+  },
+  "swipeToExplore": "Swipe to explore more content",
+  "\\n": ""
+}
